@@ -74,7 +74,7 @@ function wczytajTest(zawartosc){
    if(!tresc.join('\n').includes('[[AB]]')||!tresc.join('\n').includes('[[CD]]'))throw Error(`Zadanie ${idx+1}: wstaw w treści [[AB]] i [[CD]]`);
   }
   if(typ==='@UZ'&&(odp.length!==2||uzasadnienia.length!==3||!odp.some(o=>o.id===poprawna[0])||!uzasadnienia.some(o=>o.id===poprawna[1])))throw Error(`Zadanie ${idx+1}: wymagane A–B, 1–3 i POPRAWNA: np. A1`);
-  return {typ,tresc:tresc.join('\n'),odp:wymieszaj(odp),zdania:wymieszaj(zdania),uzasadnienia:wymieszaj(uzasadnienia),pary:typ==='@LUKI'?[wymieszaj(odp.filter(o=>'AB'.includes(o.id))),wymieszaj(odp.filter(o=>'CD'.includes(o.id)))]:[],poprawna};
+  return {numer:idx+1,typ,tresc:tresc.join('\n'),odp:wymieszaj(odp),zdania:wymieszaj(zdania),uzasadnienia:wymieszaj(uzasadnienia),pary:typ==='@LUKI'?[wymieszaj(odp.filter(o=>'AB'.includes(o.id))),wymieszaj(odp.filter(o=>'CD'.includes(o.id)))]:[],poprawna};
  });
 }
 function litera(i){return 'ABCDE'[i];}
@@ -83,7 +83,7 @@ function tabelaWyborow(numer,elementy,grupa,baza,etykiety){
 }
 function rysuj(test,baza){
  $('zadania').innerHTML=test.map((z,i)=>{
-  let html=`<section class="zadanie" id="zadanie-${i}"><div class="naglowek"><h3>Zadanie ${i+1} <small>(1 pkt)</small></h3><span class="ocena" aria-live="polite"></span></div><div class="tresc-zadania">${pokazTekst(z.tresc,baza)}</div>`;
+  let html=`<section class="zadanie" id="zadanie-${i}"><div class="naglowek"><h3>Zadanie ${z.numer} <small>(1 pkt)</small></h3><span class="ocena" aria-live="polite"></span></div><div class="tresc-zadania">${pokazTekst(z.tresc,baza)}</div>`;
   if(z.typ==='@ABC')html+=`<div class="opcje-abc">${z.odp.map((o,j)=>`<label class="kafelek" data-wybor="${o.id}"><input type="radio" name="z${i}_abc" value="${o.id}"><b>${litera(j)}.</b> ${pokazTekst(o.tekst,baza)}</label>`).join('')}</div>`;
   if(z.typ==='@PF')html+=`<div class="tabela-wrap"><table class="tabela-pf"><thead><tr><th scope="col">Zdanie</th><th scope="col">P</th><th scope="col">F</th></tr></thead><tbody>${z.zdania.map((p,j)=>`<tr data-pf="${p.id}"><td><b>${j+1}.</b> ${pokazTekst(p.tekst,baza)}</td>${['P','F'].map(v=>`<td class="pole-pf"><label><input type="radio" name="z${i}_pf${p.id}" value="${v}" aria-label="Zdanie ${j+1}: ${v==='P'?'prawda':'fałsz'}"><span aria-hidden="true">●</span></label></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if(z.typ==='@UZ')html+=`<div class="tabela-wrap"><table class="tabela-uz" aria-label="Wybierz odpowiedź i uzasadnienie"><tbody><tr><td class="uz-lewa"><table class="uz-czesci"><tbody>${z.odp.map((o,j)=>`<tr data-wybor="${o.id}"><th scope="row" class="uz-symbol"><label class="uz-wybor-symbol"><input type="radio" id="z${i}_wybor_${j}" name="z${i}_wybor" value="${o.id}"><span>${'AB'[j]}.</span></label></th><td><label class="uz-opcja" for="z${i}_wybor_${j}">${pokazTekst(o.tekst,baza)}</label></td></tr>`).join('')}</tbody></table></td><td class="uz-poniewaz">ponieważ</td><td class="uz-prawa"><table class="uz-czesci"><tbody>${z.uzasadnienia.map((o,j)=>`<tr data-wybor="${o.id}"><th scope="row" class="uz-symbol"><label class="uz-wybor-symbol"><input type="radio" id="z${i}_uz_${j}" name="z${i}_uz" value="${o.id}"><span>${j+1}.</span></label></th><td><label class="uz-opcja" for="z${i}_uz_${j}">${pokazTekst(o.tekst,baza)}</label></td></tr>`).join('')}</tbody></table></td></tr></tbody></table></div>`;
@@ -101,7 +101,7 @@ function rysuj(test,baza){
     };
     // Zadania można podzielić linią --- na krótkie akapity; bez pustych wierszy.
     const czesci=z.tresc.split(/\n---\n/);
-    html=`<section class="zadanie" id="zadanie-${i}"><div class="naglowek"><h3>Zadanie ${i+1} <small>(1 pkt)</small></h3><span class="ocena" aria-live="polite"></span></div>`+
+    html=`<section class="zadanie" id="zadanie-${i}"><div class="naglowek"><h3>Zadanie ${z.numer} <small>(1 pkt)</small></h3><span class="ocena" aria-live="polite"></span></div>`+
       czesci.map(tekst=>{
         const grp=tekst.includes('[[AB]]')?0:tekst.includes('[[CD]]')?1:-1;
         return `<div class="luki-akapit">${wstaw(tekst)}</div>`+(grp<0?'':`<div class="luki-para" data-grupa="${grp}">${z.pary[grp].map((o,j)=>`<label class="luki-odpowiedz" data-wybor="${o.id}"><b>${grupy[grp][j]}.</b> ${pokazTekst(o.tekst,baza)}</label>`).join('')}</div>`);
@@ -216,16 +216,48 @@ async function pobierzListeGitHub(){
  if(!poprawne.length)throw Error('Nie znaleziono testów. Dodaj folder testy/NAZWA/test.txt w repozytorium.');
  $('wybor').innerHTML='<option value="">— wybierz test —</option>';
  poprawne.forEach((t,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=t.nazwa;$('wybor').append(opt);});
- $('wybor').addEventListener('change',()=>{wyzerujStoper();$('start').disabled=!$('wybor').value;$('formularz').hidden=true;$('wynik').textContent='';});
- $('start').addEventListener('click',async()=>{
-  wyzerujStoper();$('start').disabled=true;
+ let calyTest=[], wybranyTest=null, bazaTestu=null, wersja=0;
+ const tryb=()=>document.querySelector('input[name="zakres"]:checked').value;
+ const zaznaczone=()=>[...$('numery').querySelectorAll('input:checked')].map(el=>Number(el.value));
+ function odswiezZakres(){
+  const m=tryb(), n=calyTest.length, k=Number($('ile').value);
+  $('reczny').hidden=m!=='manual';$('losowy').hidden=m!=='random';
+  const liczba=m==='all'?n:m==='manual'?zaznaczone().length:Number.isInteger(k)&&k>=1&&k<=n?k:0;
+  $('ileWybrano').textContent=`Wybrano zadań: ${liczba} z ${n}`;
+  $('start').disabled=!wybranyTest||liczba===0;
+ }
+ document.querySelectorAll('input[name="zakres"]').forEach(el=>el.addEventListener('change',odswiezZakres));
+ $('numery').addEventListener('change',odswiezZakres);
+ $('ile').addEventListener('input',odswiezZakres);
+ for(const [id,stan] of [['wszystkie',true],['wyczysc',false]])$(id).addEventListener('click',()=>{
+  $('numery').querySelectorAll('input').forEach(el=>el.checked=stan);odswiezZakres();
+ });
+ $('wybor').addEventListener('change',async()=>{
+  const aktualna=++wersja;
+  wyzerujStoper();calyTest=[];wybranyTest=null;bazaTestu=null;
+  $('start').disabled=true;$('zakres').hidden=true;$('formularz').hidden=true;$('wynik').textContent='';$('komunikat').textContent='';
+  if(!$('wybor').value)return;
   try{
-   $('komunikat').textContent='';
-   const t=poprawne[Number($('wybor').value)];const url=new URL(t.plik,document.baseURI);
-   aktywne=wczytajTest(await tekst(url));if(!aktywne.length)throw Error('Pusty test');
-   $('nazwa').textContent=t.nazwa;rysuj(aktywne,url);$('formularz').hidden=false;$('wynik').textContent='';$('formularz').querySelector('button[type="submit"]').disabled=false;rozpocznijStoper();
-  }catch(e){$('komunikat').textContent=e.message;}
-  finally{$('start').disabled=!$('wybor').value;}
+   const t=poprawne[Number($('wybor').value)], url=new URL(t.plik,document.baseURI);
+   $('komunikat').textContent='Wczytywanie arkusza…';
+   const zawartosc=await tekst(url);
+   if(aktualna!==wersja)return;
+   if(!zawartosc.trim())throw Error('Pusty test');
+   calyTest=wczytajTest(zawartosc);wybranyTest=t;bazaTestu=url;
+   $('numery').innerHTML=calyTest.map(z=>`<label class="numer-zadania"><input type="checkbox" value="${z.numer}"><span>${z.numer}</span></label>`).join('');
+   $('ile').max=calyTest.length;$('ile').value=Math.min(10,calyTest.length);
+   document.querySelector('input[name="zakres"][value="all"]').checked=true;
+   $('komunikat').textContent='';$('zakres').hidden=false;odswiezZakres();
+  }catch(e){if(aktualna===wersja)$('komunikat').textContent=e.message;}
+ });
+ $('start').addEventListener('click',()=>{
+  if(!wybranyTest||$('start').disabled)return;
+  const m=tryb();
+  // Ponownie losujemy kolejność odpowiedzi przy każdym uruchomieniu.
+  const test=calyTest.map(z=>({...z,odp:wymieszaj(z.odp),zdania:wymieszaj(z.zdania),uzasadnienia:wymieszaj(z.uzasadnienia),pary:z.pary.map(wymieszaj)}));
+  aktywne=m==='manual'?test.filter(z=>zaznaczone().includes(z.numer)):m==='random'?wymieszaj(test).slice(0,Number($('ile').value)).sort((a,b)=>a.numer-b.numer):test;
+  if(!aktywne.length)return;
+  $('nazwa').textContent=wybranyTest.nazwa;rysuj(aktywne,bazaTestu);$('formularz').hidden=false;$('wynik').textContent='';$('formularz').querySelector('button[type="submit"]').disabled=false;rozpocznijStoper();
  });
  $('formularz').addEventListener('submit',e=>{e.preventDefault();if(licznikOd===null)return;zatrzymajStoper();ocen();});
  }catch(e){$('wybor').innerHTML='<option value="">Nie udało się pobrać listy</option>';$('komunikat').textContent=`Błąd listy testów: ${e.message}`;}
