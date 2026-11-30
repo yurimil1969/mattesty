@@ -60,3 +60,15 @@
     display: block;
     margin: 10px auto;
 }
+
+/* Wybór zakresu arkusza */
+#zakres{border:1px solid #d4dae4;border-radius:9px;padding:14px 16px;margin:12px 0;background:#f8faff}
+#zakres fieldset{border:0;padding:0;margin:0 0 12px}
+#zakres legend{font-weight:700;color:#123d78;margin-bottom:8px}
+.tryb{display:inline-flex;align-items:center;gap:6px;margin:4px 18px 4px 0;cursor:pointer}
+#numery{display:flex;flex-wrap:wrap;gap:8px}
+.numer-zadania{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:55px;padding:8px;border:1px solid #bbc5d4;border-radius:6px;background:white;cursor:pointer}
+.numer-zadania:has(input:checked){background:#e3f3e8;border-color:#288b4c}
+#ile{width:85px;font:inherit;padding:6px;border:1px solid #8290a4;border-radius:6px}
+#ileWybrano{font-weight:600;margin:12px 0}
+@media(max-width:650px){.tryb{display:flex;margin:8px 0}}
