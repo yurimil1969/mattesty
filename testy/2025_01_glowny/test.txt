@@ -78,7 +78,7 @@ Wartość wyrażenia $$8^{6} : 4^{3}$$ zapisana w postaci potęgi liczby 2 jest 
 A: $$2^2$$
 B: $$2^3$$
 C: $$2^4$$
-D: $$2^12$$
+D: $$2^{12}$$
 POPRAWNA: D
 
 @ABC
@@ -87,7 +87,7 @@ Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
 Rowerzysta pokonał ten odcinek drogi w czasie
 A: 50 sekund
 B: 20 sekund
-C: 500 zekund
+C: 500 sekund
 D: 200 sekund
 POPRAWNA: B
 
