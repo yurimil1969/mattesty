@@ -1,0 +1,159 @@
+
+@PF
+Pewien stop składa się z pięciu metali: z tytanu, ze skandu, z glinu, z magnezu oraz z litu.
+Na diagramie przedstawiono masę każdego z tych pięciu metali w badanej próbce tego stopu.
+![Diagram masy metali](zad1.png)
+Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.
+1: W badanej próbce tego stopu masa magnezu jest siedem razy mniejsza niż masa tytanu. | F
+2: W badanej próbce tego stopu łączna masa glinu, magnezu i litu jest mniejsza od masy skandu. | F
+
+@ABC
+Janek zapisał trzy równości:
+I. $$6\sqrt{2}\cdot\sqrt{8}=24$$
+II. $$5\sqrt{5}=\sqrt{125}$$
+III. $$\sqrt{25-16}=1$$
+Które z równości I–III są prawdziwe? Wybierz właściwą odpowiedź spośród podanych.
+A: I, II, III
+B: Tylko I i II
+C: Tylko II i III
+D: Tylko I i III
+POPRAWNA: B
+
+@ABC
+Dane jest wyrażenie
+$$\frac{25^4\cdot5^{12}}{125^6}$$
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Wartość tego wyrażenia jest równa
+A: 1
+B: 25
+C: $$125^8$$
+D: $$125^{10}$$
+POPRAWNA: B
+
+@ABC
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Wyrażenie $$(3-x)(x+2)$$ po poprawnym przekształceniu ma postać
+A: $$-x^2+5x-6$$
+B: $$-x^2+x-6$$
+C: $$-x^2+5x+6$$
+D: $$-x^2+x+6$$
+POPRAWNA: D
+
+@ABC
+Stefan wypłacił w bankomacie kwotę 950 zł w banknotach: 200 zł, 100 zł i 50 zł.
+Banknotów 100-złotowych było dwa razy więcej niż banknotów 200-złotowych i o jeden więcej niż banknotów 50-złotowych.
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Jeżeli liczbę banknotów 200-złotowych oznaczymy przez $$x$$, to sytuację przedstawioną w zadaniu opisuje równanie
+A: $$200x+100\cdot2x+50(2x-1)=950$$
+B: $$200x+100\cdot2x+50(2x+1)=950$$
+C: $$200\cdot2x+100x+50(x+1)=950$$
+D: $$200\cdot2x+100x+50(x-1)=950$$
+POPRAWNA: A
+
+@LUKI
+Dane są liczby $$a$$ i $$b$$. Liczba $$a$$ stanowi 4% liczby 60. Liczba $$b$$ stanowi 8% liczby 30.
+Uzupełnij zdania. Wybierz odpowiedź spośród oznaczonych literami A i B oraz odpowiedź spośród oznaczonych literami C i D.
+Liczba $$a$$ jest równa [[AB]].
+---
+Liczby $$a$$ i $$b$$ są [[CD]].
+A: 2,4
+B: 1,5
+C: równe
+D: różne
+POPRAWNA: AC
+
+@ABC
+Pewną liczbę całkowitą $$k$$ podzielono przez 9 i otrzymano iloraz $$l$$ oraz resztę 3.
+Tę samą liczbę $$k$$ podzielono przez 8 i otrzymano iloraz o 1 większy od $$l$$ oraz resztę 7.
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Liczba $$k$$ jest równa
+A: 30
+B: 57
+C: 111
+D: 120
+POPRAWNA: C
+
+@ABC
+Dany jest zestaw pięciu liczb: 10, 19, 21, 26, 29. Z tego zestawu skreślono jedną liczbę.
+Średnia arytmetyczna pozostałych czterech liczb jest równa średniej arytmetycznej zestawu tych pięciu liczb.
+Którą liczbę skreślono z tego zestawu? Wybierz właściwą odpowiedź spośród podanych.
+A: 10
+B: 19
+C: 21
+D: 26
+E: 29
+POPRAWNA: C
+
+@PF
+Dany jest trójkąt prostokątny $$ABC$$. Miary kątów ostrych w tym trójkącie są równe $$30^\circ$$ i $$60^\circ$$.
+Na boku $$BC$$ zaznaczono punkt $$D$$ oraz poprowadzono odcinek $$AD$$. Miara kąta $$ADB$$ jest równa $$110^\circ$$ (zobacz rysunek).
+![Trójkąt ABC z odcinkiem AD](zad9.png)
+Oceń prawdziwość podanych zdań. Wybierz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.
+1: Kąt $$BAD$$ trójkąta $$ABD$$ ma miarę $$60^\circ$$. | F
+2: Jeden z kątów wewnętrznych trójkąta $$ADC$$ ma miarę $$50^\circ$$. | P
+
+@ABC
+W układzie współrzędnych $$(x,y)$$ narysowano czworokąt $$ABCD$$, przy czym $$A=(-1,-2)$$, $$B=(4,1)$$, $$C=(2,3)$$, $$D=(-4,1)$$ (zobacz rysunek).
+![Czworokąt w układzie współrzędnych](zad10.png)
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Pole czworokąta $$ABCD$$ jest równe
+A: 16
+B: 20
+C: 32
+D: 40
+POPRAWNA: B
+
+@ABC
+Podczas zawodów lekkoatletycznych Marek przebiegł dystans 600 metrów w czasie dokładnie 1,5 minuty.
+Z jaką prędkością Marek przebiegł ten dystans? Wybierz właściwą odpowiedź spośród podanych.
+A: $$9\ \frac{\mathrm{km}}{\mathrm{h}}$$
+B: $$15\ \frac{\mathrm{km}}{\mathrm{h}}$$
+C: $$24\ \frac{\mathrm{km}}{\mathrm{h}}$$
+D: $$25\ \frac{\mathrm{km}}{\mathrm{h}}$$
+POPRAWNA: C
+
+@ABC
+Na planie pewnego mieszkania wykonanym w skali 1 : 80 podłoga sypialni jest prostokątem o wymiarach $$5\ \mathrm{cm}\times4{,}5\ \mathrm{cm}$$.
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Pole powierzchni podłogi tej sypialni w $$\mathrm{m}^2$$ jest równe
+A: 14,4
+B: 18
+C: 19
+D: 22,5
+POPRAWNA: A
+
+@LUKI
+Długości trzech boków trójkąta $$\mathcal{T}$$ są liczbami całkowitymi. Jeden z boków tego trójkąta ma długość 9, a drugi bok ma długość 1.
+Uzupełnij zdania. Wybierz odpowiedź spośród oznaczonych literami A i B oraz odpowiedź spośród oznaczonych literami C i D.
+Trójkąt $$\mathcal{T}$$ jest [[AB]].
+---
+Obwód trójkąta $$\mathcal{T}$$ jest równy [[CD]].
+A: różnoboczny
+B: równoramienny
+C: 19
+D: 18
+POPRAWNA: BC
+
+@ABC
+Z prostokąta $$KLMN$$ oraz z połowy koła o średnicy $$MN$$ zbudowano figurę $$\mathcal{F}$$ (zobacz rysunek). Długość odcinka $$MN$$ jest równa 6, a długość odcinka $$LM$$ jest równa 4.
+![Figura z prostokąta i półkola](zad14.png)
+Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.
+Pole figury $$\mathcal{F}$$ jest równe
+A: $$14+3\pi$$
+B: $$20+3\pi$$
+C: $$24+4{,}5\pi$$
+D: $$24+9\pi$$
+POPRAWNA: C
+
+@LUKI
+Na rysunku przedstawiono graniastosłup prosty oraz zapisano długości niektórych jego krawędzi. Podstawą tego graniastosłupa jest trójkąt prostokątny.
+![Graniastosłup prosty o podstawie trójkąta prostokątnego](zad15.png)
+Uzupełnij zdania. Wybierz odpowiedź spośród oznaczonych literami A i B oraz odpowiedź spośród oznaczonych literami C i D.
+Objętość tego graniastosłupa jest równa [[AB]].
+---
+Pole powierzchni bocznej tego graniastosłupa jest równe [[CD]].
+A: 540
+B: 1080
+C: 210
+D: 360
+POPRAWNA: AD
